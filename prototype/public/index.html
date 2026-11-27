@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151024">
+  <title>像素工坊 · Instagram 素材保存</title>
+  <link rel="icon" href="/pixel-workshop.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/" aria-label="像素工坊首页"><img class="mark" src="/pixel-workshop.png" alt="" width="32" height="32"> 像素工坊</a>
+      <button class="collection-button" id="open-collection" type="button">收藏夹 <span id="collection-count">0</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">INSTAGRAM 图集 &amp; REELS</p>
+        <h1>把喜欢的瞬间<br>保存下来<span>。</span></h1>
+        <p class="intro">粘贴公开帖子的分享链接，预览素材，选好再下载。</p>
+        <form id="resolve">
+          <label for="link">分享链接</label>
+          <div class="input-group">
+            <input id="link" name="link" type="text" maxlength="2500" autocomplete="off" spellcheck="false" placeholder="https://www.instagram.com/p/…">
+            <button class="primary" id="resolve-button" type="submit">解析链接 <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <div class="examples" id="examples" aria-label="试用样例">
+          <span>试用样例</span>
+          <button type="button" data-demo="carousel">图集</button>
+          <button type="button" data-demo="reel">Reels</button>
+          <button type="button" data-demo="partial">部分不可用</button>
+        </div>
+        <p class="status" id="status" aria-live="polite" hidden></p>
+      </div>
+      <figure class="film" aria-label="三张舞台灯光示例">
+        <img src="/media/stage-2.jpg" alt="" width="840" height="1050">
+        <img src="/media/stage-3.jpg" alt="" width="840" height="1050">
+        <img src="/media/stage-1.jpg" alt="" width="840" height="1050">
+        <figcaption>夜场巡演 · 演示素材</figcaption>
+      </figure>
+    </div>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <div class="result-head">
+        <div>
+          <p id="result-type" class="eyebrow"></p>
+          <h2 id="result-title" tabindex="-1">素材预览</h2>
+          <p class="caption" id="caption"></p>
+        </div>
+        <div class="result-actions">
+          <a id="source" target="_blank" rel="noreferrer" hidden>原帖 ↗</a>
+          <button type="button" id="favorite">收藏原帖</button>
+          <button type="button" id="refresh">重新解析</button>
+        </div>
+      </div>
+      <div class="selection">
+        <label><input type="checkbox" id="select-all"> 全选可用素材</label>
+        <button class="primary" type="button" id="save-selection">下载所选</button>
+      </div>
+      <p class="status" id="download-status" aria-live="polite" hidden></p>
+      <div class="media-grid" id="media-list"></div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <div class="footer-brand">
+      <div class="footer-icon">
+        <img src="/pixel-workshop.png" alt="" width="144" height="144" loading="lazy">
+      </div>
+      <div>
+        <p class="footer-name">像素工坊</p>
+        <p class="footer-caption">Instagram 图集与 Reels 保存工具</p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="页脚快捷入口">
+      <a href="#link">解析链接 <span aria-hidden="true">↗</span></a>
+      <a href="#examples">试用样例 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
+  <dialog id="collection" aria-labelledby="collection-title">
+    <div class="result-head">
+      <h2 id="collection-title">收藏夹</h2>
+      <form method="dialog"><button type="submit">关闭</button></form>
+    </div>
+    <p class="caption">在当前浏览器保存原帖链接。</p>
+    <ul id="collection-list"></ul>
+  </dialog>
+</body>
+</html>
