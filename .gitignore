@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+!.env.example
+canvas/threads/
+canvas/.codex-canvas-runtime.json
+canvas/.legacy-thread-migration.json
+*.log
