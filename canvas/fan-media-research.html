@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素工坊 · 追星素材保存工具选型</title>
+<style>
+:root{color-scheme:light;--ink:#202522;--dim:#4d5953;--paper:#f4f2ea;--sheet:#fffdf7;--accent:#255b47;--pale:#e4eee5;--line:#cad2c8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{color:var(--ink)}nav{display:flex;gap:18px;flex-wrap:wrap;max-width:1280px;margin:auto;padding:24px 30px 0}
+.panel{background:var(--sheet);max-width:1280px;margin:24px auto;padding:38px 46px;border:1px solid var(--line);border-radius:18px;scroll-margin:14px}
+header{border-bottom:1px solid var(--line);margin-bottom:22px;padding-bottom:16px}.kicker{font-size:13px;letter-spacing:.09em;color:var(--accent);font-weight:650}
+h1,h2,h3,p{margin:0}h1{font-size:42px;line-height:1.24;margin:5px 0 10px}h2{font-size:33px;line-height:1.25;margin:5px 0 8px}h3{font-size:19px;line-height:1.4}p+p{margin-top:7px}
+.sub,.note{color:var(--dim)}.note{font-size:14px;margin-top:12px}.grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:16px 17px;border:1px solid var(--line);border-radius:10px}.card strong,.choice{color:var(--accent)}.card h3{margin:4px 0 8px}.choice{font-weight:700;font-size:13px}.strip{padding:14px 18px;background:var(--pale);border-radius:8px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.46}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px 10px}th{background:var(--pale);color:var(--accent);font-weight:650}td:first-child{font-weight:650;width:17%}td:nth-child(2){width:26%}td:nth-child(3){width:19%}.table-wrap{overflow:auto}
+.flow{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 17px}.flow span{padding:6px 11px;background:var(--pale);border-radius:6px}.flow b{color:var(--accent);align-self:center}
+.sources{display:flex;flex-wrap:wrap;gap:5px 17px;font-size:14px;margin-top:12px}.section-label{margin-top:17px}.compact{font-size:15px}.compact p+p{margin-top:8px}
+.capture nav,.capture .panel[hidden]{display:none}.capture .panel{border:0;border-radius:0;margin:0;max-width:none;width:1400px;padding:36px 46px}.capture body{background:var(--sheet)}
+@media(max-width:760px){.panel{padding:22px;margin:12px}nav{padding:14px 18px 0}.grid,.grid.two{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:27px}table{min-width:660px}}
+@media print{nav{display:none}.panel{break-after:page;border:0;margin:0;padding:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="报告章节"><a href="#options">选型路线</a><a href="#market">竞品矩阵</a><a href="#engineering">技术实现</a><a href="#validation">原型与验证</a><a href="#instagram">Instagram 获取与下载</a></nav>
+<section class="panel" id="options">
+<header><div class="kicker">像素工坊 · 产品调研 · 2026-11-12</div><h1>追星素材保存工具选型</h1><p class="sub">覆盖 Instagram 帖子、快拍、Reels，以及小红书、微博和微信使用场景。</p></header>
+<div class="strip"><strong>建议首选 A。先把「看到一条 → 预览整组 → 保存并归档」做顺。</strong><br>网页原型优先验证公开图文与短视频的保存体验。快拍另设验证队列，关注提醒单独验证可用的数据源。</div>
+<div class="grid">
+<div class="card"><div class="choice">A · 手机复制分享链接</div><h3>统一粘贴入口</h3><p>粘贴整段分享文案 → 显示作者、图集与视频 → 单选、全选或下载 ZIP → 按爱豆归档。</p><p class="note">原型先做响应式 Web。流程跑通后，微信小程序复用同一套解析结果。</p></div>
+<div class="card"><div class="choice">B · 桌面刷到就存</div><h3>浏览器一键保存</h3><p>在当前帖子点扩展 → 勾选素材 → 本地保存。适合桌面刷 Instagram、微博的高频用户。</p><p class="note">原型做成网页内的扩展交互演示。浏览器支持和每个平台的页面结构决定覆盖范围。</p></div>
+<div class="card"><div class="choice">C · 怕错过更新</div><h3>关注清单与通知</h3><p>添加关注对象 → 看更新时间线 → 提醒后回原帖或进入保存页。公众号承担入口和获准的消息触达。</p><p class="note">原型用模拟事件。真实提醒先验证内容源授权、更新延迟及微信消息权限。</p></div>
+</div>
+<h3>选择依据</h3>
+<div class="grid two compact">
+<div class="card"><strong>现在最费力的是找工具和切换平台</strong><p>选 A。用同一个结果页比较画质、文件数、来源和水印状态。</p></div>
+<div class="card"><strong>最怕快拍错过，或频繁在桌面存图</strong><p>优先提醒选 C，优先减少桌面操作选 B。两条路线都需要单独验证 Instagram 快拍。</p></div>
+</div>
+<p class="note">范围为公开可查的中外代表性样本。资料核对日为 2026-11-12。公开文档、页面展示和商家宣传均与真实下载结果区分记录。</p>
+</section>
+<section class="panel" id="market">
+<header><div class="kicker">像素工坊 · 竞品矩阵</div><h2>同一需求，五种入口</h2><p class="sub">价格按公开展示记录。技术列注明可追溯实现或公开接口边界。</p></header>
+<div class="table-wrap"><table><thead><tr><th>样本</th><th>内容与交互</th><th>收费</th><th>实现与可借鉴点</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/instaloader/instaloader">Instaloader</a></td><td>Instagram 帖子、视频和快拍。命令行与 Python 接口</td><td>开源，MIT</td><td>下载媒体和文案等元数据。<a href="https://instaloader.github.io/module/instaloader.html">文档</a>注明快拍方法需登录。</td></tr>
+<tr><td><a href="https://github.com/mikf/gallery-dl/blob/master/docs/supportedsites.md">gallery-dl</a></td><td>Instagram 图文、Reels、快拍；微博博文图和视频。CLI 批量导出</td><td>开源，GPL-2.0</td><td>按站点分 extractor，Instagram 支持表列 Cookie 认证。适合参考归档和跨平台适配结构。</td></tr>
+<tr><td><a href="https://github.com/JoeanAmier/XHS-Downloader">XHS-Downloader</a></td><td>小红书图文、视频；批量粘贴分享链接，GUI / TUI</td><td>开源，GPL-3.0</td><td>公开 Python 源码和 Docker 用法。适合参考短链、批量输入与图片序列；集成前审查许可证。</td></tr>
+<tr><td><a href="https://chromewebstore.google.com/detail/turbo-downloader-for-inst/cpgaheeihidjmolbakklolchdplenjai">Turbo Downloader</a></td><td>Instagram 页面内按钮，商店说明含快拍和精选批量下载</td><td>商店可安装，未核对内购</td><td>可观察到原页内操作和更新日志。商店说明未验证内部解析实现。</td></tr>
+<tr><td><a href="https://fastdl.app/en">FastDl</a> / <a href="https://www.storysaver.net/en">StorySaver</a></td><td>FastDl 粘贴图文、图集、Reels 链接；StorySaver 按账号查快拍、精选</td><td>免费网页入口</td><td>两种输入模型。公开网页可核对交互，后台实现与画质待测。</td></tr>
+<tr><td><a href="https://inflact.com/instagram-downloader/">Inflact</a></td><td>Instagram 链接或账号 → 单条保存、整号批量、云收藏</td><td>免费限额；官网列 Premium $10.80/月</td><td>厂商称由代理服务器完成下载。适合对照云收藏和批量的付费价值。结算价及套餐细节待核。</td></tr>
+<tr><td><a href="https://www.easydown.cn/">EasyDown</a> / <a href="https://www.yesqsy.com/">耶斯去水印</a></td><td>小红书、微博等。网页／微信扫码或小程序内粘贴，保存到相册</td><td>EasyDown 宣称免费；耶斯为激励广告或会员</td><td>可借鉴跨端接力、下载任务队列和相册交付。画质、成功率及会员实价待实测。</td></tr>
+<tr><td><a href="https://tuitu.info/">推图机</a></td><td>公众号引导至小程序，粘贴小红书、微博链接再保存</td><td>公开页未核实收费</td><td>旧官方教程说明公众号引流路径。当前运营和自动提醒能力待核。</td></tr>
+<tr><td><a href="https://rnote.dev/tools">Rnote API</a> / <a href="https://apify.com/apify/instagram-scraper">Apify</a></td><td>前者提供小红书网页 ZIP 与 API；后者为 Instagram Actor 控制台与 API</td><td><a href="https://rnote.dev/pricing">Rnote</a> 按成功请求；<a href="https://apify.com/apify/instagram-scraper/pricing">Apify</a> 样本 $1.50/千条起</td><td>可快速接入验证。Apify 报价对应特定 Actor 和事件，快拍能力及成本另核。</td></tr>
+<tr><td><a href="https://www.4kdownload.com/products/stogram-8">4K Stogram</a></td><td>桌面订阅账号，增量下载新帖及当时可见快拍</td><td>历史一次性付费；<a href="https://www.4kdownload.com/faq/faq-why-is-stogram-discontinued">已停止支持</a></td><td>订阅列表和补拉体验值得参考。厂商将停更归因于上游限制和行为变化。</td></tr>
+</tbody></table></div>
+<p class="note">上表是文档、店铺与产品页核查。此次未登录、付费或逐条实测下载。</p>
+</section>
+<section class="panel" id="engineering">
+<header><div class="kicker">像素工坊 · 技术路线</div><h2>统一结果模型，保留各入口的优势</h2><p class="sub">按平台与内容类型管理解析适配。入口负责输入、展示和交付。</p></header>
+<div class="flow" aria-label="拟议下载流程"><span>分享文案 / 当前页</span><b>→</b><span>识别平台与帖子</span><b>→</b><span>按平台适配</span><b>→</b><span>预览及画质信息</span><b>→</b><span>保存 / ZIP / 收藏</span></div>
+<div class="grid two compact">
+<div class="card"><h3>桌面扩展 · 当前页读取</h3><p>用 Manifest V3 的 <code>activeTab</code> 做点击后临时授权。内容脚本读取当前页面可用的素材信息，由 <code>downloads</code> 管理保存。站点改版时验证提取器和失败回退，登录会话留在浏览器。</p><div class="sources"><a href="https://developer.chrome.com/docs/extensions/develop/concepts/activeTab">Chrome 当前标签页权限</a><a href="https://developer.chrome.com/docs/extensions/reference/api/downloads">Chrome 下载 API</a></div></div>
+<div class="card"><h3>Web 与小程序 · 共用解析结果</h3><p>后端适配公开可用的内容源，返回有顺序的媒体列表。小程序对接受信下载域名和相册授权。iOS、Android 分别验证视频、单图、多图与文件过期后的行为。</p><div class="sources"><a href="https://developers.weixin.qq.com/miniprogram/dev/api/network/download/wx.downloadFile.html">微信下载文档</a><a href="https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.saveImageToPhotosAlbum.html">微信相册 API</a></div></div>
+<div class="card"><h3>自维护适配器 · 或采购解析</h3><p>自维护可参考开源项目的文件和元数据模型，成本主要在上游变更、回归、带宽与临时存储。采购可先比可用素材、过期时间、请求计费与服务故障回退，再决定是否长期依赖。</p><p>以 Apify 样本起价测算，1 万条计价结果约 $15，未计其他事件、计划或下载和存储开销。小红书与微博分别测价和质量。</p></div>
+<div class="card"><h3>微信入口 · 用户触发与主动通知</h3><p>公众号可设计菜单跳转或用户发链接后的回复。主动提醒依赖账号类型、模板和用户授权；小程序订阅消息也须单独验证。通知链路拆成已获准的内容源 → 新帖去重 → 投递 → 回原帖或保存页。</p><div class="sources"><a href="https://developers.weixin.qq.com/doc/offiaccount/Message_Management/Passive_user_reply_message.html">公众号被动回复</a><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message.html">小程序订阅消息</a></div></div>
+</div>
+<div class="strip compact"><strong>画质与水印</strong>　优先提供来源已存在的高质量版本，显示分辨率、时长、文件大小与水印状态。作者或版权标识保留；只有低清版本时明确标出。快拍区分可获取、已过期和需要授权，单独统计成功率。</div>
+<p class="note">Meta 官方 API 面向专业账号业务。第三方爱豆账号的快拍与通用媒体下载能力仍须单独证明。小红书与微博的跨账号数据源也应在选型后验证。 <a href="https://www.postman.com/meta/instagram/collection/6yqw8pt/instagram-api">Meta 官方 API 集合</a></p>
+</section>
+<section class="panel" id="validation">
+<header><div class="kicker">像素工坊 · 下一步决策</div><h2>选定一个方向，再搭原型网站</h2><p class="sub">三个方向都可用交互原型验证，真实下载则按平台和内容类型逐项验收。</p></header>
+<div class="grid">
+<div class="card"><div class="choice">A · 推荐</div><h3>链接保存站</h3><p>首页输入框、解析预览、批量保存、按人物收藏。覆盖成功、部分成功、失效三种状态。</p></div>
+<div class="card"><div class="choice">B · 桌面优先</div><h3>扩展交互演示</h3><p>模拟社媒帖子、扩展侧栏、选图与保存进度。对比原页内按钮和工具栏入口的操作步数。</p></div>
+<div class="card"><div class="choice">C · 提醒优先</div><h3>关注与提醒站</h3><p>关注清单、最新动态、提醒偏好和消息详情。用模拟快拍检验有效期提示和跳转。</p></div>
+</div>
+<h3 class="section-label">真实接入前的验证清单</h3>
+<div class="grid two compact">
+<div class="card"><strong>样本覆盖</strong><p>Instagram 单图、混合轮播、Reels、可见与过期快拍；小红书图文、视频、短链、Live Photo；微博多图、视频、转发。每个类型先收集 3 条可合法测试的样本。</p></div>
+<div class="card"><strong>记录口径</strong><p>记录端到端成功率、图集完整度、耗时中位数和 P95、文件分辨率、是否入相册。仅链接可返回但文件无法保存计为失败。</p></div>
+<div class="card"><strong>失败与成本</strong><p>测失效链接、登录要求、平台限流和媒体下载过期。按成功保存次数估算每千次的 API、带宽和临时存储成本。</p></div>
+<div class="card"><strong>原型验收</strong><p>用同一组用户任务测试完成时长和操作步数。按人名和平台回找已存素材；部分失败能看清哪些文件成功并只重试失败项。</p></div>
+</div>
+<div class="strip"><strong>已选 A · 手机优先</strong>　首轮验证 Instagram 图集和 Reels。<a href="#instagram">查看获取与下载方案</a>。</div>
+</section>
+<section class="panel" id="instagram">
+<header><div class="kicker">像素工坊 · A 方案技术验证</div><h2>Instagram 图集和 Reels 怎么拿到文件</h2><p class="sub">范围为用户主动提交的公开 /p/、/reel/ 链接。先验证逐项解析和实际文件交付。</p></header>
+<div class="flow" aria-label="Instagram 下载链路"><span>分享链接</span><b>→</b><span>提取 shortcode</span><b>→</b><span>服务端适配器</span><b>→</b><span>有序素材列表</span><b>→</b><span>同源预览与下载</span></div>
+<div class="grid two compact">
+<div class="card"><h3>图集 · 每页对应一个文件</h3><p>Instaloader 通过 <code>get_sidecar_nodes()</code> 逐页读取图集。每页保留原帖顺序，图片取 <code>display_url</code>，视频取 <code>video_url</code> 并保留独立封面。缺少文件地址的页保留占位。</p></div>
+<div class="card"><h3>Reels · 下载可播放的完整 MP4</h3><p>读取 Instaloader 提供的 <code>video_url</code>，封面用于预览。用同源下载路由流式转发源文件，预览支持 Range。实链验收检查画面、时长和音轨；手机浏览器显示实际解码的像素尺寸。</p></div>
+<div class="card"><h3>自托管 Instaloader</h3><p>Node.js 后端调用本机 Python，通过 <code>Post.from_shortcode()</code> 读取公开帖子，再用有效期 5 分钟的素材 ID 提供同源预览和下载。</p></div>
+<div class="card"><h3>匿名访问的覆盖范围</h3><p>公开可见的帖子也可能触发登录要求或请求限额。记录原帖类型、响应结果和实际文件质量，分别核对图集完整率与 Reels 音轨。</p></div>
+</div>
+<div class="strip compact"><strong>怎样算验证通过</strong>　先取 10 条图集（含混合图视频）与 10 条 Reels，用有权测试的样本核对顺序和总项数，实际保存并打开文件。记录文件尺寸、Reels 音轨、首次保存成功率、耗时和单次成本。另测失效链接和 iOS Safari、Android Chrome。</div>
+<p class="note">本机验证通过一条 5 项公开图集的完整 ZIP，以及一条含音轨的公开 Reel MP4。另一条公开帖子解析返回错误。更多链接的覆盖率、最高画质及手机相册行为仍待验证。</p>
+<div class="sources"><a href="https://instaloader.github.io/module/structures.html#posts">Instaloader 帖子接口</a><a href="https://github.com/instaloader/instaloader/blob/master/instaloader/structures.py">Instaloader 图集实现</a><a href="https://www.postman.com/meta/instagram/collection/6yqw8pt/instagram-api">Meta 官方 API 集合</a></div>
+</section>
+<script>
+const target = new URLSearchParams(location.search).get("panel");
+if (target && document.getElementById(target)?.classList.contains("panel")) {
+  document.documentElement.classList.add("capture");
+  for (const panel of document.querySelectorAll(".panel")) panel.hidden = panel.id !== target;
+}
+</script>
+</body>
+</html>
